@@ -29,7 +29,7 @@ def validate_prediction_data(data):
             raise ValueError(f"Campo obrigatório ausente: {field}")
 
 
-    for field,(minimum,maximum) in NUMERIC_RANGES:
+    for field, (minimum, maximum) in NUMERIC_RANGES.items():
 
         value = data[field]
 

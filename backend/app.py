@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 from services.prediction_service import predict_thermal_sensation
+from validators.prediction_validator import validate_prediction_data
 
 app=Flask(__name__)
 
@@ -11,17 +12,31 @@ def home():
     })
 
 @app.route("/predict", methods=["POST"])
+@app.route("/predict", methods=["POST"])
 def predict():
-    data = request.get_json()
 
-    print("Dados recebidos:", data)
-    print("Tipo dos dados:", type(data))
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "error": "Os dados devem ser enviados como um objeto JSON."
+        }), 400
+
+    try:
+        validate_prediction_data(data)
+
+    except ValueError as error:
+        return jsonify({
+            "error": str(error)
+        }), 400
 
     prediction = predict_thermal_sensation(data)
 
     return jsonify({
         "thermal_sensation": prediction
     }), 200
+
+
 
 if __name__=="__main__":
     app.run(debug=True,port=5000)
