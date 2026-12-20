@@ -111,11 +111,19 @@
 
         </form>
 
-        <section class="glass" id="result" aria-live="polite" hidden>
-            <h2>Sensação térmica estimada</h2>
+        <dialog id="result-dialog" aria-labelledby="result-title">
+            <h2 id="result-title">Sensação térmica estimada</h2>
+            <p id="thermal-score"></p>
+            <h3 id="thermal-sensation"></h3>
+            <p id="thermal-description"></p>
 
-            <p id="thermal-sensation"></p>
-        </section>
+            <h3>Recomendação</h3>
+            <p id="thermal-recommendation"></p>
+
+            <form method="dialog">
+                <button class="btn" type="submit">Nova análise</button>
+            </form>
+        </dialog>
     </main>
 </body>
 </html>
