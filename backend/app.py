@@ -1,8 +1,19 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from services.prediction_service import predict_thermal_sensation
 from validators.prediction_validator import validate_prediction_data
 
-app=Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder="../frontend",
+    static_url_path="/static"
+)
+
+@app.route("/app", methods=["GET"])
+def frontend():
+    return send_from_directory(
+        app.static_folder,
+        "index.html"
+    )
 
 @app.route("/", methods=["GET"])
 def home():
