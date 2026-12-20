@@ -1,4 +1,5 @@
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, render_template, request, send_from_directory
+from api_docs import build_openapi_spec
 from services.prediction_service import (
     predict_thermal_sensation,
     ALLOWED_CATEGORIES)
@@ -24,7 +25,16 @@ def home():
         "status": "online"
     })
 
-@app.route("/predict", methods=["POST"])
+@app.get("/docs", strict_slashes=False)
+def swagger_ui():
+    return render_template("swagger.html")
+
+
+@app.get("/openapi.json")
+def openapi():
+    return jsonify(build_openapi_spec())
+
+
 @app.route("/predict", methods=["POST"])
 def predict():
 
