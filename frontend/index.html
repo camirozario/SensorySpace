@@ -37,10 +37,59 @@
                     <input type="number" id="vel" name="vel"
                         min="0" max="4" step="0.01" value="0.1" required>
             </fieldset>
+
+            
             <!-- Perfil de ocupação -->
 
-            <!-- Contexto do ambiente -->
+            <fieldset>
+                <legend>Perfil de ocupação</legend>
 
+                <label for="clo">Vestimenta</label>
+                <select id="clo" name="clo" required>
+                    <option value="0.3">Roupas muito leves</option>
+                    <option value="0.5">Roupas leves</option>
+                    <option value="0.7" selected>Roupas intermediárias</option>
+                    <option value="1.0">Roupas quentes</option>
+                    <option value="1.5">Roupas muito quentes</option>
+                </select>
+
+                <label for="met">Nível de atividade</label>
+                <select id="met" name="met" required>
+                    <option value="1.0">Sentado em repouso</option>
+                    <option value="1.2" selected>Trabalho de escritório</option>
+                    <option value="1.6">Em pé, atividade leve</option>
+                    <option value="2.0">Caminhada leve</option>
+                    <option value="3.0">Atividade física moderada</option>
+                </select>
+
+            </fieldset>
+
+            <!-- Contexto do ambiente -->
+            <fieldset>
+                <legend>Contexto do ambiente</legend>
+
+                <label for="building_type">Tipo de edifício</label>
+                <select id="building_type" name="building_type" required>
+                    <option value="">Selecione</option>
+                </select>
+
+                <label for="cooling_type">Sistema de climatização</label>
+                <select id="cooling_type" name="cooling_type" required>
+                    <option value="">Selecione</option>
+                </select>
+
+                <label for="season">Estação do ano</label>
+                <select id="season" name="season" required>
+                    <option value="">Selecione</option>
+                </select>
+
+                <label for="climate">Contexto climático</label>
+                <select id="climate" name="climate" required>
+                    <option value="">Selecione</option>
+                </select>
+
+            </fieldset>
+            
             <button type="submit">
                 Analisar ambiente
             </button>
