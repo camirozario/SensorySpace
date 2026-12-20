@@ -1,5 +1,7 @@
 from flask import Flask, jsonify, request, send_from_directory
-from services.prediction_service import predict_thermal_sensation
+from services.prediction_service import (
+    predict_thermal_sensation,
+    ALLOWED_CATEGORIES)
 from validators.prediction_validator import validate_prediction_data
 
 app = Flask(
@@ -47,7 +49,9 @@ def predict():
         "thermal_sensation": prediction
     }), 200
 
-
+@app.route("/options", methods=["GET"])
+def get_options():
+    return jsonify(ALLOWED_CATEGORIES), 200
 
 if __name__=="__main__":
     app.run(debug=True,port=5000)
